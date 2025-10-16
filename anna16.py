@@ -7,6 +7,7 @@ from tensorflow.keras.models import Sequential, load_model
 from tensorflow.keras.layers import Dense
 from tensorflow.keras.optimizers import Adam
 from tensorflow import cast,float32
+import tensorflow.math as tfmath # MAX EDIT
 from keras import backend as kb
 from sklearn.svm import SVR
 from sklearn.decomposition import PCA
@@ -120,7 +121,8 @@ class CopyNumberPredictor():
     
     def root_mean_squared_error(self, y_true, y_pred):
         y_true = cast(y_true,float32)
-        return kb.sqrt(kb.mean(kb.square(y_pred - y_true)))
+        # return kb.sqrt(kb.mean(kb.square(y_pred - y_true))) # SOURCE LINE
+        return tfmath.sqrt(tfmath.reduce_mean(tfmath.square(y_pred - y_true))) # MAX EDIT
     
     def fit_mlp(self,X_train,Y_train):
         epochs = self.state[0]
